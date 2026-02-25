@@ -1,5 +1,6 @@
 import React, { useContext } from 'react'
 import {RecipeContext} from '../context/RecipeContext'
+import RecipeCard from '../components/RecipeCard'
 
 const Recipes = () => {
 
@@ -7,12 +8,12 @@ const Recipes = () => {
 
 
   const renderRecipe = data.map(recipe => (
-    <div key={recipe.id}>
-      <h1>{ recipe.title }</h1>
-    </div>
+    
+      <RecipeCard recipe={ recipe } key={recipe.id} />
+    
   ))
   return (
-    <div>{ renderRecipe }</div>
+    <div className='flex wrap' >{data.length>0? renderRecipe :"No Recipes Found..."}</div>
   )
 }
 
